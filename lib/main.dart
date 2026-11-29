@@ -2,21 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/app_theme.dart';
 import 'presentation/providers/auth_provider.dart';
+import 'presentation/providers/favoritos_provider.dart';
 import 'presentation/providers/tema_provider.dart';
 import 'presentation/screens/puerta_screen.dart';
 
 Future<void> main() async {
-  //  para leer shared_preferences antes de runApp
+  // Necesario para leer shared_preferences antes de runApp
   WidgetsFlutterBinding.ensureInitialized();
 
-  // se carga ekel tema guardado antes de de mostrar la app
+  // Cargamos el tema guardado ANTES de mostrar la app
   final tema = TemaProvider();
   await tema.cargar();
 
-  // se vesia si hay una si hay sesión guardada (sin await: mientras tanto
+  // Revisamos si hay sesión guardada (sin await: mientras tanto
   // PuertaScreen muestra el estado "verificando")
   final auth = AuthProvider();
   auth.verificarSesion();
+
+  // Cargamos las favoritas y la última planta vista
+  final favoritos = FavoritosProvider();
+  favoritos.cargar();
 
   runApp(
     // MultiProvider pone los providers ARRIBA de toda la app:
@@ -25,6 +30,7 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider.value(value: tema),
         ChangeNotifierProvider.value(value: auth),
+        ChangeNotifierProvider.value(value: favoritos),
       ],
       child: const MiJardinApp(),
     ),
