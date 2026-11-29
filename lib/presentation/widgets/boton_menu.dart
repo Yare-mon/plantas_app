@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/app_colors.dart';
 
-// Boton grande del menu de inicio
+/// boton grande del menu de inicio
 class BotonMenu extends StatelessWidget {
   final IconData icono;
   final String titulo;
@@ -18,19 +18,25 @@ class BotonMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = AppColors.of(context);
     return Card(
-      color: AppColors.superficie,
+      color: c.superficie,
       elevation: 0,
       margin: const EdgeInsets.only(bottom: 12),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         leading: CircleAvatar(
-          backgroundColor: AppColors.primarioClaro,
-          child: Icon(icono, color: AppColors.primarioOscuro),
+          radius: 24,
+          backgroundColor: c.primarioClaro,
+          child: Icon(icono, color: c.primarioOscuro),
         ),
-        title:
-            Text(titulo, style: const TextStyle(fontWeight: FontWeight.bold)),
-        subtitle: Text(subtitulo),
-        trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+        title: Text(
+          titulo,
+          style: TextStyle(fontWeight: FontWeight.bold, color: c.texto),
+        ),
+        subtitle: Text(subtitulo, style: TextStyle(color: c.textoSuave)),
+        trailing: Icon(Icons.arrow_forward_ios, size: 16, color: c.textoSuave),
         onTap: onTap,
       ),
     );
