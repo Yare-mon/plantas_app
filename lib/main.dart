@@ -1,20 +1,43 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'core/app_theme.dart';
+import 'presentation/providers/tema_provider.dart';
 import 'presentation/screens/inicio_screen.dart';
 
-void main() {
-  runApp(const MiJardinApp());
+Future<void> main() async {
+  // Necesario para leer shared_preferences antes de runApp
+  WidgetsFlutterBinding.ensureInitialized();
+
+  // Cargamos el tema guardado ANTES de mostrar la app
+  final tema = TemaProvider();
+  await tema.cargar();
+
+  runApp(
+    // MultiProvider pone los providers ARRIBA de toda la app:
+    // cualquier pantalla los puede leer con su context.
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: tema),
+      ],
+      child: const MiJardinApp(),
+    ),
+  );
 }
 
+/// Punto de entrada de la app: define los temas y la primera pantalla.
 class MiJardinApp extends StatelessWidget {
   const MiJardinApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Escuchamos el tema: si cambia, toda la app se redibuja
+    final tema = context.watch<TemaProvider>();
     return MaterialApp(
-      title: 'Mi Jardín: Catálogo de plantas',
+      title: 'Mi Jardín',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.tema,
+      theme: AppTheme.claro,
+      darkTheme: AppTheme.oscuro,
+      themeMode: tema.themeMode,
       home: const InicioScreen(),
     );
   }

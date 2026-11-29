@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import '../../core/app_colors.dart';
 import '../widgets/boton_menu.dart';
+import '../widgets/boton_tema.dart';
 import 'acerca_de_screen.dart';
+import 'busqueda_screen.dart';
 import 'categorias_screen.dart';
 import 'lista_plantas_screen.dart';
-import 'busqueda_screen.dart';
 
 // Pantalla principal con el menu
 class InicioScreen extends StatelessWidget {
@@ -20,7 +21,9 @@ class InicioScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 24),
+              // Botón sol/luna para cambiar entre modo claro y oscuro
+              const Align(alignment: Alignment.centerRight, child: BotonTema()),
+              const SizedBox(height: 8),
               const CircleAvatar(
                 radius: 36,
                 backgroundColor: AppColors.primarioClaro,
@@ -63,6 +66,18 @@ class InicioScreen extends StatelessWidget {
                     context,
                     MaterialPageRoute(
                         builder: (context) => const CategoriasScreen()),
+                  );
+                },
+              ),
+              BotonMenu(
+                icono: Icons.search,
+                titulo: 'Buscar',
+                subtitulo: 'Encuentra una planta por su nombre',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const BusquedaScreen()),
                   );
                 },
               ),
