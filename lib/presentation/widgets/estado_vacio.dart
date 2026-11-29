@@ -9,18 +9,19 @@ class EstadoVacio extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = AppColors.of(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.search_off, size: 48, color: AppColors.textoSuave),
+            Icon(Icons.search_off, size: 48, color: c.textoSuave),
             const SizedBox(height: 12),
             Text(
               mensaje,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 16, color: AppColors.textoSuave),
+              style: TextStyle(fontSize: 16, color: c.textoSuave),
             ),
           ],
         ),
