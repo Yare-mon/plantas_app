@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/app_colors.dart';
 
-// Se muestra si hubo un error al cargar los datos
+/// Widget 12: Se muestra si el FutureBuilder tuvo un error.
 class MensajeError extends StatelessWidget {
   final String mensaje;
 
@@ -9,15 +9,20 @@ class MensajeError extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = AppColors.of(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, size: 48, color: AppColors.acento),
+            Icon(Icons.error_outline, size: 48, color: c.acento),
             const SizedBox(height: 12),
-            Text(mensaje, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16)),
+            Text(
+              mensaje,
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 16, color: c.texto),
+            ),
           ],
         ),
       ),
