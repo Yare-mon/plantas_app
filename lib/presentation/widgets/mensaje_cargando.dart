@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/app_colors.dart';
 
-// Se muestra mientras se cargan los datos del JSON
+/// Widget 11: Se muestra mientras el FutureBuilder espera los datos.
 class MensajeCargando extends StatelessWidget {
   final String texto;
 
@@ -9,13 +9,14 @@ class MensajeCargando extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = AppColors.of(context);
     return Center(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const CircularProgressIndicator(color: AppColors.primario),
+          CircularProgressIndicator(color: c.primario),
           const SizedBox(height: 16),
-          Text(texto, style: const TextStyle(color: AppColors.textoSuave)),
+          Text(texto, style: TextStyle(color: c.textoSuave)),
         ],
       ),
     );
