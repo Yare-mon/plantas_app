@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import '../../core/app_colors.dart';
 import '../../data/models/planta.dart';
 import '../widgets/badge_mascotas.dart';
+import '../widgets/boton_favorito.dart';
 import '../widgets/etiqueta_dificultad.dart';
 import '../widgets/fila_cuidado.dart';
 import '../widgets/imagen_planta.dart';
 import '../widgets/item_lista.dart';
 import '../widgets/titulo_seccion.dart';
 
-// : recibe la planta completa por el constructor
+// Detalle: recibe la planta completa por el constructor
 class DetallePlantaScreen extends StatelessWidget {
   final Planta planta;
 
@@ -16,6 +17,7 @@ class DetallePlantaScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = AppColors.of(context);
     return Scaffold(
       // CustomScrollView permite que la imagen se encoja al hacer scroll
       body: CustomScrollView(
@@ -23,9 +25,16 @@ class DetallePlantaScreen extends StatelessWidget {
           SliverAppBar(
             expandedHeight: 280,
             pinned: true,
-            backgroundColor: AppColors.primarioOscuro,
-            foregroundColor: Colors.white,
+            backgroundColor: c.boton,
+            foregroundColor: c.textoBoton,
             title: Text(planta.nombre),
+            // Corazón de favoritas arriba a la derecha
+            actions: [
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: BotonFavorito(plantaId: planta.id, colorFondo: c.superficie),
+              ),
+            ],
             flexibleSpace: FlexibleSpaceBar(
               background: ImagenPlanta(url: planta.imagen),
             ),
@@ -38,15 +47,15 @@ class DetallePlantaScreen extends StatelessWidget {
                 children: [
                   Text(
                     planta.nombre,
-                    style: const TextStyle(
-                        fontSize: 26, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                        fontSize: 26, fontWeight: FontWeight.bold, color: c.texto),
                   ),
                   Text(
                     planta.nombreCientifico,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 16,
                       fontStyle: FontStyle.italic,
-                      color: AppColors.textoSuave,
+                      color: c.textoSuave,
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -62,7 +71,7 @@ class DetallePlantaScreen extends StatelessWidget {
 
                   const TituloSeccion(texto: 'Descripción'),
                   Text(planta.descripcion,
-                      style: const TextStyle(fontSize: 15, height: 1.5)),
+                      style: TextStyle(fontSize: 15, height: 1.5, color: c.texto)),
 
                   const TituloSeccion(texto: 'Cuidados básicos'),
                   FilaCuidado(
