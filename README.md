@@ -1,4 +1,28 @@
 # Mi Jardín 
+## 🆕 Versión 2.0
+
+En esta versión agregamos:
+
+- **Login y registro:** el usuario crea su cuenta y puede elegir "Mantener sesión".
+- **Contexto con Provider:** tres providers (`AuthProvider`, `TemaProvider` y `FavoritosProvider`) comparten la información entre pantallas.
+- **Modo claro y oscuro:** se cambia desde el Inicio o desde el Perfil.
+- **Persistencia:** con `shared_preferences` se guardan el usuario, la sesión, el tema, las favoritas y la última planta vista.
+- **Estados:** la app muestra estados de verificando, cargando, con sesión, sin sesión y error.
+- **Plantas mexicanas:** el catálogo ahora tiene 12 plantas comunes en México (Nochebuena, Cempasúchil, Dalia, Sábila, Nopal, entre otras).
+
+### Nuevas pantallas
+- Login
+- Registro
+- Mi perfil
+- Mis favoritas
+
+### Paquetes nuevos
+- `provider`
+- `shared_preferences`
+
+### Autoras
+- Yaretzy Montesinos López ([@Yare-mon](https://github.com/Yare-mon))
+- Elisa Sánchez Coronel ([@elisa1223](https://github.com/elisa1223))
 
 Catálogo de plantas de interior hecho en Flutter.
 Proyecto de la Unidad 3 – Desarrollo de Aplicaciones Móviles.

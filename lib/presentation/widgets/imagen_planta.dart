@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/app_colors.dart';
 
-// Widget que muestra la imagen de una planta desde internet
+/// Widget 1: Imagen remota con indicador de carga y respaldo si falla.
 class ImagenPlanta extends StatelessWidget {
   final String url;
   final double? alto;
@@ -18,6 +18,8 @@ class ImagenPlanta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Colores del modo actual (claro u oscuro)
+    final c = AppColors.of(context);
     return ClipRRect(
       borderRadius: BorderRadius.circular(radio),
       child: Image.network(
@@ -25,23 +27,36 @@ class ImagenPlanta extends StatelessWidget {
         height: alto,
         width: ancho,
         fit: BoxFit.cover,
-        // Mientras carga la imagen
+        // Wikimedia pide que cada app se identifique con un nombre
+        headers: const {
+          'User-Agent': 'MiJardin/2.0 (proyecto escolar Flutter)'
+        },
+        // Mientras descarga la imagen mostramos un fondo con un indicador
         loadingBuilder: (context, child, progreso) {
           if (progreso == null) return child;
           return Container(
             height: alto,
             width: ancho,
-            color: AppColors.primarioClaro,
-            child: const Center(child: CircularProgressIndicator()),
+            color: c.primarioClaro,
+            child: Center(
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: c.primario,
+              ),
+            ),
           );
         },
-        // Si la imagen no carga se muestra un icono
+        // Si no hay internet o la URL falla, mostramos un ícono de planta
         errorBuilder: (context, error, stackTrace) {
           return Container(
             height: alto,
             width: ancho,
-            color: AppColors.primarioClaro,
-            child: const Icon(Icons.local_florist, color: AppColors.primario),
+            color: c.primarioClaro,
+            child: Icon(
+              Icons.local_florist_outlined,
+              color: c.primario,
+              size: 40,
+            ),
           );
         },
       ),

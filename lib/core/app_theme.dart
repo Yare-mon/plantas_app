@@ -1,19 +1,44 @@
 import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
-// Estilo general de la app
+/// Temas de la aplicación: uno claro y uno oscuro.
 class AppTheme {
-  static ThemeData get tema {
+  static ThemeData get claro => _crear(AppColors.claro, Brightness.light);
+  static ThemeData get oscuro => _crear(AppColors.oscuro, Brightness.dark);
+
+  // Se deja por compatibilidad con el código anterior.
+  static ThemeData get tema => claro;
+
+  // Una sola función arma los dos temas, solo cambia la paleta.
+  static ThemeData _crear(Paleta c, Brightness brillo) {
     return ThemeData(
       useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primario),
-      scaffoldBackgroundColor: AppColors.fondo,
-      appBarTheme: const AppBarTheme(
-        backgroundColor: AppColors.fondo,
-        foregroundColor: AppColors.primarioOscuro,
+      brightness: brillo,
+      colorScheme: ColorScheme.fromSeed(
+        seedColor: c.primario,
+        brightness: brillo,
+        surface: c.fondo,
+      ),
+      scaffoldBackgroundColor: c.fondo,
+      appBarTheme: AppBarTheme(
+        backgroundColor: c.fondo,
+        foregroundColor: c.primarioOscuro,
         elevation: 0,
         centerTitle: true,
+        titleTextStyle: TextStyle(
+          color: c.primarioOscuro,
+          fontSize: 20,
+          fontWeight: FontWeight.w600,
+        ),
       ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: c.boton,
+          foregroundColor: c.textoBoton,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+      ),
+      dividerColor: c.borde,
     );
   }
 }

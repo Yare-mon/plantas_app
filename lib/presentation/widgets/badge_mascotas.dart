@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/app_colors.dart';
 
-// Indica si la planta es segura para mascotas
+/// W indica si la planta es segura para perros y gatos
 class BadgeMascotas extends StatelessWidget {
   final bool aptaMascotas;
 
@@ -9,15 +9,12 @@ class BadgeMascotas extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    String texto = 'Tóxica para mascotas';
-    IconData icono = Icons.warning_amber;
-    Color color = AppColors.acento;
-
-    if (aptaMascotas) {
-      texto = 'Apta para mascotas';
-      icono = Icons.pets;
-      color = AppColors.primario;
-    }
+    final c = AppColors.of(context);
+    final String texto =
+        aptaMascotas ? 'Apta para mascotas' : 'Tóxica para mascotas';
+    final IconData icono =
+        aptaMascotas ? Icons.pets : Icons.warning_amber_rounded;
+    final Color color = aptaMascotas ? c.primario : c.acento;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -30,7 +27,11 @@ class BadgeMascotas extends StatelessWidget {
         children: [
           Icon(icono, size: 14, color: color),
           const SizedBox(width: 6),
-          Text(texto, style: TextStyle(fontSize: 12, color: color)),
+          Text(
+            texto,
+            style: TextStyle(
+                fontSize: 12, color: color, fontWeight: FontWeight.w600),
+          ),
         ],
       ),
     );

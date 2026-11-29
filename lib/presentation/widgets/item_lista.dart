@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/app_colors.dart';
 
-// Renglon con palomita para las listas de consejos
+/// Widget 8: Renglón con palomita para listas de consejos.
 class ItemLista extends StatelessWidget {
   final String texto;
 
@@ -9,16 +9,19 @@ class ItemLista extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final c = AppColors.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.check_circle_outline, size: 20, color: AppColors.primario),
+          Icon(Icons.check_circle_outline, size: 20, color: c.primario),
           const SizedBox(width: 10),
-          // Expanded evita que el texto largo se salga de la pantalla
           Expanded(
-            child: Text(texto, style: const TextStyle(fontSize: 15)),
+            child: Text(
+              texto,
+              style: TextStyle(fontSize: 15, height: 1.4, color: c.texto),
+            ),
           ),
         ],
       ),
