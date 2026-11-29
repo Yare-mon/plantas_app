@@ -5,10 +5,16 @@ import 'presentation/providers/auth_provider.dart';
 import 'presentation/providers/favoritos_provider.dart';
 import 'presentation/providers/tema_provider.dart';
 import 'presentation/screens/puerta_screen.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'core/supabase_config.dart';
 
 Future<void> main() async {
   // Necesario para leer shared_preferences antes de runApp
   WidgetsFlutterBinding.ensureInitialized();
+      await Supabase.initialize(
+    url: SupabaseConfig.url,
+    publishableKey: SupabaseConfig.publishableKey,
+  );
 
   // Cargamos el tema guardado ANTES de mostrar la app
   final tema = TemaProvider();
