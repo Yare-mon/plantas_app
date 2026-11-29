@@ -3,7 +3,7 @@ import '../../core/app_colors.dart';
 import '../widgets/item_lista.dart';
 import '../widgets/titulo_seccion.dart';
 
-// Pantalla con la informacion del proyecto
+// ntalla con la informacion del proyecto
 class AcercaDeScreen extends StatelessWidget {
   const AcercaDeScreen({super.key});
 
@@ -49,7 +49,7 @@ class AcercaDeScreen extends StatelessWidget {
               style: TextStyle(fontSize: 15, height: 1.5),
             ),
             const TituloSeccion(texto: 'Equipo'),
-            const ItemLista(texto: 'retzy Montesinos'),
+            const ItemLista(texto: 'Yaretzy Montesinos'),
             const ItemLista(texto: 'Elisa Sánchez Coronel'),
             const TituloSeccion(texto: 'Tecnologías'),
             const ItemLista(texto: 'Flutter y Dart'),
