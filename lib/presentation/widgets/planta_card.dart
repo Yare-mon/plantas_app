@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/app_colors.dart';
 import '../../data/models/planta.dart';
+import 'boton_favorito.dart';
 import 'etiqueta_dificultad.dart';
 import 'imagen_planta.dart';
 
@@ -13,8 +14,10 @@ class PlantaCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Colores del modo actual (claro u oscuro)
+    final c = AppColors.of(context);
     return Card(
-      color: AppColors.superficie,
+      color: c.superficie,
       elevation: 0,
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: InkWell(
@@ -32,15 +35,15 @@ class PlantaCard extends StatelessWidget {
                   children: [
                     Text(
                       planta.nombre,
-                      style: const TextStyle(
-                          fontSize: 16, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                          fontSize: 16, fontWeight: FontWeight.bold, color: c.texto),
                     ),
                     Text(
                       planta.nombreCientifico,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         fontStyle: FontStyle.italic,
-                        color: AppColors.textoSuave,
+                        color: c.textoSuave,
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -48,7 +51,8 @@ class PlantaCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_ios, size: 16),
+              // Corazón para agregar o quitar de favoritas
+              BotonFavorito(plantaId: planta.id),
             ],
           ),
         ),
