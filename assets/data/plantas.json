@@ -1,206 +1,206 @@
 [
   {
     "id": 1,
-    "nombre": "Monstera",
-    "nombreCientifico": "Monstera deliciosa",
+    "nombre": "Cuna de Moisés",
+    "nombreCientifico": "Spathiphyllum wallisii",
     "categoria": "Interior",
     "imagen": "https://picsum.photos/id/106/800/600",
-    "descripcion": "Planta tropical de hojas grandes con cortes naturales. Es muy decorativa y crece rápido si tiene buena luz. Es originaria de México. Puede crecer hasta 3 metros.",
+    "descripcion": "Planta de hojas verde oscuro y flores blancas en forma de vela. Es muy común en casas y oficinas porque aguanta la sombra.",
     "dificultad": "Fácil",
-    "luz": "Luz indirecta brillante",
-    "riego": "1 vez por semana",
+    "luz": "Luz indirecta, tolera poca luz",
+    "riego": "1 o 2 veces por semana",
     "aptaMascotas": false,
     "cuidados": [
-      "Limpiar las hojas con un paño húmedo.",
-      "Dejar secar la tierra entre riegos.",
-      "Darle un tutor para que crezca hacia arriba."
+      "Si sus hojas se caen, es señal de que le falta agua.",
+      "Limpiar el polvo de las hojas con un paño húmedo.",
+      "Evitar el sol directo porque quema las hojas."
     ]
   },
   {
     "id": 2,
-    "nombre": "Sansevieria",
-    "nombreCientifico": "Dracaena trifasciata",
+    "nombre": "Palo de Brasil",
+    "nombreCientifico": "Dracaena fragrans",
     "categoria": "Interior",
     "imagen": "https://picsum.photos/id/152/800/600",
-    "descripcion": "También llamada lengua de suegra. Aguanta poca luz y poco riego, ideal para principiantes.",
+    "descripcion": "Tronco grueso con hojas largas en la punta. Es de las plantas más vistas en salas y recibidores de México.",
     "dificultad": "Fácil",
-    "luz": "Poca luz o luz indirecta",
-    "riego": "Cada 2 o 3 semanas",
+    "luz": "Luz indirecta",
+    "riego": "Cada 10 días",
     "aptaMascotas": false,
     "cuidados": [
-      "No regar en exceso, se pudre la raíz.",
-      "Usar maceta con agujeros de drenaje.",
-      "Soporta bien el aire acondicionado."
+      "Dejar secar la tierra entre riegos.",
+      "Cortar las puntas secas de las hojas.",
+      "Girar la maceta para que crezca derecho."
     ]
   },
   {
     "id": 3,
-    "nombre": "Calathea",
-    "nombreCientifico": "Goeppertia orbifolia",
+    "nombre": "Ficus",
+    "nombreCientifico": "Ficus benjamina",
     "categoria": "Interior",
     "imagen": "https://picsum.photos/id/175/800/600",
-    "descripcion": "Sus hojas tienen rayas plateadas y se cierran por la noche. Le gusta la humedad.",
-    "dificultad": "Difícil",
-    "luz": "Luz indirecta suave",
-    "riego": "2 veces por semana",
-    "aptaMascotas": true,
+    "descripcion": "Arbolito de hojas pequeñas y brillantes. Se usa mucho dentro de casa y en patios.",
+    "dificultad": "Media",
+    "luz": "Mucha luz indirecta",
+    "riego": "1 vez por semana",
+    "aptaMascotas": false,
     "cuidados": [
-      "Rociar las hojas con agua para dar humedad.",
-      "Usar agua sin cloro o reposada.",
-      "Evitar el sol directo, quema las hojas."
+      "No moverlo de lugar seguido: tira hojas cuando cambia de sitio.",
+      "Alejarlo de corrientes de aire.",
+      "Podarlo para darle forma."
     ]
   },
   {
     "id": 4,
-    "nombre": "Aloe vera",
-    "nombreCientifico": "Aloe barbadensis",
+    "nombre": "Sábila",
+    "nombreCientifico": "Aloe vera",
     "categoria": "Suculentas",
     "imagen": "https://picsum.photos/id/292/800/600",
-    "descripcion": "Suculenta conocida por el gel de sus hojas. Necesita sol y muy poca agua.",
+    "descripcion": "Suculenta de hojas gruesas con gel por dentro. Está en casi todas las casas de México.",
     "dificultad": "Fácil",
     "luz": "Sol directo o mucha luz",
-    "riego": "Cada 3 semanas",
+    "riego": "Cada 2 o 3 semanas",
     "aptaMascotas": false,
     "cuidados": [
-      "Plantar en tierra para cactus.",
+      "Usar tierra que drene bien.",
       "Regar solo cuando la tierra esté seca.",
-      "Retirar hojas secas de la base."
+      "Mantener fuera del alcance de mascotas."
     ]
   },
   {
     "id": 5,
-    "nombre": "Echeveria",
+    "nombre": "Nopal",
+    "nombreCientifico": "Opuntia ficus-indica",
+    "categoria": "Suculentas",
+    "imagen": "https://picsum.photos/id/306/800/600",
+    "descripcion": "Cactus de pencas planas, símbolo de México. No es tóxico, pero sus espinas pueden lastimar.",
+    "dificultad": "Fácil",
+    "luz": "Sol directo",
+    "riego": "Cada 3 semanas",
+    "aptaMascotas": true,
+    "cuidados": [
+      "Necesita mucho sol.",
+      "Regar muy poco, sobre todo en invierno.",
+      "Manejarlo con guantes por las espinas."
+    ]
+  },
+  {
+    "id": 6,
+    "nombre": "Conchita",
     "nombreCientifico": "Echeveria elegans",
     "categoria": "Suculentas",
     "imagen": "https://picsum.photos/id/360/800/600",
-    "descripcion": "Pequeña suculenta en forma de rosa. Perfecta para escritorios con ventana.",
+    "descripcion": "Pequeña suculenta en forma de rosa, originaria de México. Ideal para macetas chicas.",
     "dificultad": "Fácil",
     "luz": "Mucha luz",
     "riego": "Cada 2 semanas",
     "aptaMascotas": true,
     "cuidados": [
       "Regar la tierra, no las hojas.",
-      "Si se estira, necesita más luz.",
-      "Se reproduce con una hoja en tierra."
-    ]
-  },
-  {
-    "id": 6,
-    "nombre": "Cactus de Navidad",
-    "nombreCientifico": "Schlumbergera truncata",
-    "categoria": "Suculentas",
-    "imagen": "https://picsum.photos/id/416/800/600",
-    "descripcion": "Cactus sin espinas que florece en invierno con flores rosas o rojas.",
-    "dificultad": "Media",
-    "luz": "Luz indirecta",
-    "riego": "1 vez por semana",
-    "aptaMascotas": true,
-    "cuidados": [
-      "No moverlo de lugar cuando tenga botones.",
-      "Reducir el riego después de florecer.",
-      "Le gustan las noches frescas."
+      "Ponerla cerca de una ventana con sol.",
+      "Se reproduce plantando una hoja."
     ]
   },
   {
     "id": 7,
-    "nombre": "Pothos",
+    "nombre": "Teléfono",
     "nombreCientifico": "Epipremnum aureum",
     "categoria": "Colgantes",
-    "imagen": "https://picsum.photos/id/429/800/600",
-    "descripcion": "Planta colgante muy resistente. Sus guías pueden crecer varios metros.",
+    "imagen": "https://picsum.photos/id/401/800/600",
+    "descripcion": "Enredadera de hojas en forma de corazón. Es la colgante más común en las casas de México.",
     "dificultad": "Fácil",
     "luz": "Poca luz o luz indirecta",
     "riego": "1 vez por semana",
     "aptaMascotas": false,
     "cuidados": [
-      "Podar las puntas para que se vea más llena.",
-      "Se reproduce poniendo un esqueje en agua.",
-      "Si las hojas se ponen amarillas, regar menos."
+      "Crece bien en agua o en tierra.",
+      "Podar las guías largas para que se vea tupida.",
+      "Mantener fuera del alcance de mascotas."
     ]
   },
   {
     "id": 8,
-    "nombre": "Cinta",
-    "nombreCientifico": "Chlorophytum comosum",
+    "nombre": "Helecho",
+    "nombreCientifico": "Nephrolepis exaltata",
     "categoria": "Colgantes",
-    "imagen": "https://picsum.photos/id/493/800/600",
-    "descripcion": "Planta de hojas largas con rayas blancas. Produce hijitos que cuelgan de la maceta.",
-    "dificultad": "Fácil",
+    "imagen": "https://picsum.photos/id/429/800/600",
+    "descripcion": "Helecho de hojas largas y caídas. Se ve mucho en patios y corredores con sombra.",
+    "dificultad": "Media",
     "luz": "Luz indirecta",
-    "riego": "1 vez por semana",
+    "riego": "2 veces por semana",
     "aptaMascotas": true,
     "cuidados": [
-      "Plantar los hijitos en macetas nuevas.",
-      "Las puntas secas se pueden cortar.",
-      "Ayuda a purificar el aire."
+      "Mantener la tierra siempre un poco húmeda.",
+      "Rociar sus hojas en días secos.",
+      "Evitar el sol directo."
     ]
   },
   {
     "id": 9,
-    "nombre": "Collar de perlas",
-    "nombreCientifico": "Curio rowleyanus",
+    "nombre": "Cucaracha",
+    "nombreCientifico": "Tradescantia zebrina",
     "categoria": "Colgantes",
-    "imagen": "https://picsum.photos/id/565/800/600",
-    "descripcion": "Suculenta colgante con hojitas redondas como perlas. Se ve muy bien en repisas altas.",
-    "dificultad": "Media",
+    "imagen": "https://picsum.photos/id/488/800/600",
+    "descripcion": "Colgante de hojas moradas con rayas plateadas. También se le conoce como matalí.",
+    "dificultad": "Fácil",
     "luz": "Luz indirecta brillante",
-    "riego": "Cada 2 semanas",
+    "riego": "1 vez por semana",
     "aptaMascotas": false,
     "cuidados": [
-      "No dejar agua acumulada en el plato.",
-      "Usar maceta pequeña y poco profunda.",
-      "Si las perlas se arrugan, necesita agua."
+      "Con más luz sus colores se ven más fuertes.",
+      "Pellizcar las puntas para que crezca tupida.",
+      "Su savia puede irritar la piel de las mascotas."
     ]
   },
   {
     "id": 10,
-    "nombre": "Orquídea",
-    "nombreCientifico": "Phalaenopsis",
+    "nombre": "Nochebuena",
+    "nombreCientifico": "Euphorbia pulcherrima",
     "categoria": "Con flor",
-    "imagen": "https://picsum.photos/id/306/800/600",
-    "descripcion": "Orquídea muy común en casas. Sus flores pueden durar varios meses.",
+    "imagen": "https://picsum.photos/id/530/800/600",
+    "descripcion": "Planta nativa de México con hojas rojas en diciembre. Es la planta típica de la temporada navideña.",
     "dificultad": "Media",
-    "luz": "Luz indirecta",
-    "riego": "1 vez por semana",
-    "aptaMascotas": true,
+    "luz": "Mucha luz indirecta",
+    "riego": "Cuando la tierra esté seca",
+    "aptaMascotas": false,
     "cuidados": [
-      "Sumergir la maceta en agua 10 minutos.",
-      "Usar corteza en lugar de tierra.",
-      "Cortar la vara cuando se sequen las flores."
+      "Alejarla del frío y de las corrientes de aire.",
+      "No dejar agua en el plato de la maceta.",
+      "Mantener fuera del alcance de mascotas."
     ]
   },
   {
     "id": 11,
-    "nombre": "Violeta africana",
-    "nombreCientifico": "Saintpaulia ionantha",
+    "nombre": "Dalia",
+    "nombreCientifico": "Dahlia pinnata",
     "categoria": "Con flor",
-    "imagen": "https://picsum.photos/id/326/800/600",
-    "descripcion": "Planta pequeña de hojas peludas y flores moradas. Florece casi todo el año.",
+    "imagen": "https://picsum.photos/id/616/800/600",
+    "descripcion": "Flor nacional de México. Tiene flores grandes de muchos colores.",
     "dificultad": "Media",
-    "luz": "Luz indirecta suave",
+    "luz": "Sol directo",
     "riego": "2 veces por semana",
-    "aptaMascotas": true,
+    "aptaMascotas": false,
     "cuidados": [
-      "Regar por abajo para no mojar las hojas.",
-      "Retirar flores secas.",
-      "Mantener lejos de corrientes de aire."
+      "Necesita al menos 6 horas de sol.",
+      "Quitar las flores secas para que salgan nuevas.",
+      "Poner un tutor si crece mucho."
     ]
   },
   {
     "id": 12,
-    "nombre": "Anturio",
-    "nombreCientifico": "Anthurium andraeanum",
+    "nombre": "Cempasúchil",
+    "nombreCientifico": "Tagetes erecta",
     "categoria": "Con flor",
-    "imagen": "https://picsum.photos/id/399/800/600",
-    "descripcion": "Planta de flores rojas brillantes en forma de corazón. Da un toque elegante a la casa.",
-    "dificultad": "Difícil",
-    "luz": "Luz indirecta brillante",
-    "riego": "1 o 2 veces por semana",
+    "imagen": "https://picsum.photos/id/684/800/600",
+    "descripcion": "Flor naranja nativa de México, usada en las ofrendas de Día de Muertos.",
+    "dificultad": "Fácil",
+    "luz": "Sol directo",
+    "riego": "2 o 3 veces por semana",
     "aptaMascotas": false,
     "cuidados": [
-      "Mantener la tierra húmeda pero no encharcada.",
-      "Abonar cada mes en primavera.",
-      "Rociar las hojas en días secos."
+      "Sembrarla en un lugar con mucho sol.",
+      "Regar sin mojar las flores.",
+      "Quitar las flores secas para que siga floreciendo."
     ]
   }
 ]
