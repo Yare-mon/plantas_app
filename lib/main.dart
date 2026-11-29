@@ -1,16 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'core/app_theme.dart';
+import 'presentation/providers/auth_provider.dart';
 import 'presentation/providers/tema_provider.dart';
-import 'presentation/screens/inicio_screen.dart';
+import 'presentation/screens/puerta_screen.dart';
 
 Future<void> main() async {
-  // Necesario para leer shared_preferences antes de runApp
+  //  para leer shared_preferences antes de runApp
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Cargamos el tema guardado ANTES de mostrar la app
+  // se carga ekel tema guardado antes de de mostrar la app
   final tema = TemaProvider();
   await tema.cargar();
+
+  // se vesia si hay una si hay sesión guardada (sin await: mientras tanto
+  // PuertaScreen muestra el estado "verificando")
+  final auth = AuthProvider();
+  auth.verificarSesion();
 
   runApp(
     // MultiProvider pone los providers ARRIBA de toda la app:
@@ -18,6 +24,7 @@ Future<void> main() async {
     MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: tema),
+        ChangeNotifierProvider.value(value: auth),
       ],
       child: const MiJardinApp(),
     ),
@@ -38,7 +45,8 @@ class MiJardinApp extends StatelessWidget {
       theme: AppTheme.claro,
       darkTheme: AppTheme.oscuro,
       themeMode: tema.themeMode,
-      home: const InicioScreen(),
+      // PuertaScreen decide si mostrar el Login o el Inicio
+      home: const PuertaScreen(),
     );
   }
 }
