@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../core/app_colors.dart';
 
-// Titulo de una seccion con una linea debajo
+/// Widget 7: Título de sección con una línea debajo.
 class TituloSeccion extends StatelessWidget {
   final String texto;
 
@@ -9,6 +9,8 @@ class TituloSeccion extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Colores del modo actual (claro u oscuro), leídos del context
+    final c = AppColors.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: 24, bottom: 8),
       child: Column(
@@ -16,15 +18,15 @@ class TituloSeccion extends StatelessWidget {
         children: [
           Text(
             texto.toUpperCase(),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 14,
               fontWeight: FontWeight.bold,
               letterSpacing: 1.5,
-              color: AppColors.primarioOscuro,
+              color: c.primarioOscuro,
             ),
           ),
           const SizedBox(height: 6),
-          Container(width: 40, height: 3, color: AppColors.acento),
+          Container(width: 40, height: 3, color: c.acento),
         ],
       ),
     );
