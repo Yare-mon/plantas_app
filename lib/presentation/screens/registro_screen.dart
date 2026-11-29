@@ -5,7 +5,7 @@ import '../providers/auth_provider.dart';
 import '../widgets/boton_principal.dart';
 import '../widgets/campo_texto.dart';
 
-/// pantalla para crear una cuenta
+/// pantalla para crear una cuenta (ahora en Supabase)
 class RegistroScreen extends StatefulWidget {
   const RegistroScreen({super.key});
 
@@ -47,6 +47,8 @@ class _RegistroScreenState extends State<RegistroScreen> {
   Widget build(BuildContext context) {
     final c = AppColors.of(context);
     final auth = context.watch<AuthProvider>();
+    final bool hayError =
+        auth.estado == EstadoAuth.error && auth.mensajeError != null;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Crear cuenta')),
@@ -77,10 +79,12 @@ class _RegistroScreenState extends State<RegistroScreen> {
                 controlador: _correo,
                 teclado: TextInputType.emailAddress,
                 validador: (valor) {
-                  if (valor == null || valor.trim().isEmpty)
+                  if (valor == null || valor.trim().isEmpty) {
                     return 'Escribe tu correo';
-                  if (!valor.contains('@') || !valor.contains('.'))
+                  }
+                  if (!valor.contains('@') || !valor.contains('.')) {
                     return 'El correo no es válido';
+                  }
                   return null;
                 },
               ),
@@ -105,6 +109,32 @@ class _RegistroScreenState extends State<RegistroScreen> {
                     : null,
               ),
               const SizedBox(height: 16),
+
+              // ESTADO de error: se muestra solo si el registro falló
+              if (hayError) ...[
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: c.error.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: c.error),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(Icons.error_outline, color: c.error),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          auth.mensajeError!,
+                          style: TextStyle(color: c.error),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ],
+
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
@@ -113,11 +143,11 @@ class _RegistroScreenState extends State<RegistroScreen> {
                 ),
                 child: Row(
                   children: [
-                    Icon(Icons.phone_android, color: c.primarioOscuro),
+                    Icon(Icons.cloud_done_outlined, color: c.primarioOscuro),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        'Tus datos se guardan solo en este teléfono.',
+                        'Tu cuenta se guarda de forma segura en la nube.',
                         style: TextStyle(color: c.primarioOscuro),
                       ),
                     ),
