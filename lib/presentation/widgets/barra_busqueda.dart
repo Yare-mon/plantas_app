@@ -14,15 +14,19 @@ class BarraBusqueda extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Colores del modo actual (claro u oscuro)
+    final c = AppColors.of(context);
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
       child: TextField(
         onChanged: onChanged,
+        style: TextStyle(color: c.texto),
         decoration: InputDecoration(
           hintText: hint,
-          prefixIcon: const Icon(Icons.search, color: AppColors.primario),
+          hintStyle: TextStyle(color: c.textoSuave),
+          prefixIcon: Icon(Icons.search, color: c.primario),
           filled: true,
-          fillColor: AppColors.superficie,
+          fillColor: c.superficie,
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(16),
             borderSide: BorderSide.none,
