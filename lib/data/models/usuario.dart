@@ -1,29 +1,42 @@
+import 'package:supabase_flutter/supabase_flutter.dart';
+
 class Usuario {
   final String nombre;
   final String correo;
+
+  /// Ya no se usa con Supabase: la contraseña se queda en el servidor.
+  /// Se deja con valor vacío para no romper el código anterior.
   final String contrasena;
 
   Usuario({
     required this.nombre,
     required this.correo,
-    required this.contrasena,
+    this.contrasena = '',
   });
 
-  // cnvierte el map guardado en el telefono en un objeto Usuario
+  /// Crea un Usuario a partir del usuario que regresa Supabase Auth.
+  /// El nombre se guarda en los "metadatos" del usuario al registrarse.
+  factory Usuario.desdeSupabase(User user) {
+    return Usuario(
+      nombre: (user.userMetadata?['nombre'] as String?) ?? 'Usuaria',
+      correo: user.email ?? '',
+    );
+  }
+
+  // convierte el map guardado en el teléfono en un objeto Usuario
   factory Usuario.fromJson(Map<String, dynamic> json) {
     return Usuario(
       nombre: json['nombre'] as String,
       correo: json['correo'] as String,
-      contrasena: json['contrasena'] as String,
+      contrasena: (json['contrasena'] as String?) ?? '',
     );
   }
 
-  // cnvierte el objetosuario en un mapa para poder guardarlo como texto.
+  // convierte el objeto Usuario en un mapa para poder guardarlo como texto
   Map<String, dynamic> toJson() {
     return {
       'nombre': nombre,
       'correo': correo,
-      'contrasena': contrasena,
     };
   }
 
