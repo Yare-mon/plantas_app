@@ -1,4 +1,32 @@
 # Mi Jardín 
+## ☁️ Versión 3.0: API y base de datos
+
+En esta versión la app dejó de guardar todo en el teléfono y ahora **consume una API REST** conectada a una **base de datos en la nube** con [Supabase](https://supabase.com) (PostgreSQL).
+
+### ¿Qué cambió?
+- **Plantas desde la API:** las 12 plantas ya no se leen de `plantas.json`, sino de la tabla `plantas` con peticiones GET.
+- **Login real en la nube:** registro e inicio de sesión con **Supabase Auth**. La misma cuenta funciona en cualquier teléfono.
+- **Favoritas por usuaria:** se guardan en la tabla `favoritos`. Cada cuenta ve solo las suyas.
+- **Seguridad con RLS (Row Level Security):** cualquiera puede leer el catálogo, pero cada usuaria solo puede ver, agregar y borrar **sus** favoritas.
+- **Estados de conexión:** si no hay internet, aparece un mensaje con el botón **Reintentar**. También se puede jalar la lista hacia abajo para recargar.
+- **Errores en español:** correo ya registrado, contraseña incorrecta, contraseña débil y sin conexión.
+
+### Base de datos
+| Tabla | Para qué sirve |
+|---|---|
+| `plantas` | Catálogo de las 12 plantas mexicanas |
+| `favoritos` | Relación usuaria ↔ planta (`usuario_id`, `planta_id`) |
+| `auth.users` | Cuentas de usuario (la administra Supabase) |
+
+### Ejemplo de la API
+GET https://aovhemscjojztnvtbejt.supabase.co/rest/v1/plantas?select=id,nombre,categoria
+GET .../rest/v1/plantas?categoria=eq.Suculentas
+
+### Paquete nuevo
+- `supabase_flutter`
+
+### ¿Qué se queda en el teléfono?
+Con `shared_preferences` solo se guardan el **tema** (claro u oscuro), si se **mantiene la sesión** y la **última planta vista**.
 ## 🆕 Versión 2.0
 
 En esta versión agregamos:
